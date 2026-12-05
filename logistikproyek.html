@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LogistikProyek</title>
+<meta name="theme-color" content="#14532d">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LogistikProyek"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{--bg:#f3efe6;--sf:#fffdf8;--tx:#1d2a22;--mu:#6b7569;--ac:#14532d;--ac2:#e8a317;--ln:#ddd6c4;--wn:#b45309;--wb:#fdecc8;--ok:#166534;--ob:#d7f0dd;--er:#b91c1c;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a16;--sf:#1e2721;--tx:#eae6da;--mu:#9aa595;--ac:#6fcf8f;--ac2:#f0b840;--ln:#33403a;--wn:#f0b840;--wb:#3b2f12;--ok:#8fe0a9;--ob:#1f3a29;--er:#f28b82;color-scheme:dark}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 "Trebuchet MS","Segoe UI",system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ac);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--ac);color:#fff;padding:12px 16px;z-index:20;display:flex;align-items:baseline;gap:10px}
+header h1{margin:0;font-size:19px;font-weight:700}header small{opacity:.75;font-size:12px}
+#app{padding:14px;max-width:720px;margin:auto}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px;margin:10px 0}
+.tap{cursor:pointer}.r{display:flex;justify-content:space-between;align-items:center;gap:8px}.g{display:flex;gap:8px;align-items:flex-end;margin:6px 0}.g>*{flex:1;min-width:0}
+.m{color:var(--mu);font-size:14px}.em{text-align:center;color:var(--mu);padding:30px 0}
+.bd{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap}.bd.w{background:var(--wb);color:var(--wn)}.bd.o{background:var(--ob);color:var(--ok)}
+label{display:block;font-size:13px;color:var(--mu);margin:8px 0 0}
+input,select,textarea{width:100%;min-height:44px;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;margin-top:3px}
+.btn{min-height:44px;min-width:44px;border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:10px;font:inherit;font-weight:700;padding:8px 14px;cursor:pointer}
+.btn.p{background:var(--ac);color:#fff;border-color:var(--ac)}.btn.w{width:100%;margin:6px 0}.btn.d{color:var(--er)}.btn.s{font-size:14px;margin-top:6px}
+.x{min-height:44px;min-width:44px;border:0;background:none;color:var(--mu);font-size:18px;cursor:pointer;flex:0 0 44px}
+.al{background:var(--bg);border-radius:10px;padding:8px;margin-top:10px}
+.tot{font-weight:700;color:var(--ac)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--sf);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px);z-index:20}
+nav button{flex:1;min-height:60px;border:0;background:none;color:var(--mu);font:inherit;font-size:11px;cursor:pointer}nav button span{display:block;font-size:21px}nav button.on{color:var(--ac);font-weight:700}
+#sheet{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40;overflow:auto}#sheet.on{display:block}
+.sh{background:var(--bg);max-width:720px;margin:calc(env(safe-area-inset-top,0px) + 8px) auto 0;border-radius:16px 16px 0 0;padding:14px;min-height:100%}
+.sh h2{margin:0;font-size:18px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:60;display:none;max-width:90%;font-size:14px}
+h3{margin:18px 0 4px;font-size:15px;color:var(--ac)}
+.row{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed var(--ln);font-size:14px}
+</style></head><body>
+<header><h1 id="ttl">LogistikProyek</h1><small>Material &amp; Kavling</small></header>
+<div id="app"></div><div id="sheet"></div><div id="toast"></div>
+<datalist id="ml"></datalist><datalist id="tl"></datalist>
+<nav>
+<button data-t="nota" onclick="go('nota')"><span>🧾</span>Nota</button>
+<button data-t="harga" onclick="go('harga')"><span>💰</span>Harga</button>
+<button data-t="kav" onclick="go('kav')"><span>🏘️</span>Kavling</button>
+<button data-t="mat" onclick="go('mat')"><span>🧱</span>Material</button>
+<button data-t="data" onclick="go('data')"><span>💾</span>Data</button>
+</nav>
+<script>
+const P=['1/2"','3/4"','1"','1.5"','2"','3"','4"'];
+const CAT={
+'Pondasi & Tanah':'Batu belah|m3;Batu kali|m3;Batu pecah/split 1/2|m3;Batu pecah/split 2/3|m3;Pasir pasang|m3;Pasir cor|m3;Sirtu|m3;Urukan tanah|m3;Kapur|sak;Semen merah|sak;Anti rayap|liter',
+'Struktur & Beton':'Semen PC|sak;Semen PCC|sak;Besi beton polos 6mm|btg;Besi beton polos 8mm|btg;Besi ulir 10mm|btg;Besi ulir 12mm|btg;Besi ulir 13mm|btg;Besi ulir 16mm|btg;Kawat bendrat|kg;Paku 5cm|kg;Paku 7cm|kg;Paku 10cm|kg;Paku 12cm|kg;Kayu kaso|btg;Kayu balok|btg;Papan bekisting|lbr;Triplek|lbr;Phenolic board|lbr;Beton ready mix|m3;Beton molen|m3',
+'Dinding & Plesteran':'Bata merah press|bh;Bata merah oven|bh;Bata ringan/hebel|m3;Mortar/semen instan perekat bata|sak;Acian|sak;Plesteran instan|sak;Kawat ayam/chicken wire|rol;Profil/list beton|bh',
+'Atap & Plafon':'Baja ringan kanal C|btg;Reng baja ringan|btg;Kaso kayu|btg;Reng kayu|btg;Genteng beton|bh;Genteng keramik|bh;Genteng metal pasir|lbr;Nok/bubungan|bh;Alumunium foil|rol;Bubble foil|rol;Listplank GRC|lbr;Listplank kayu|lbr;Rangka hollow plafon|btg;Gypsum board|lbr;Kalsiboard|lbr;List profil plafon|btg;Compound gypsum|kg;Kasa gypsum|rol',
+'Lantai & Keramik':'Keramik lantai 40x40|dus;Keramik lantai 60x60|dus;Keramik dinding 25x40|dus;Granit/homogenous tile|dus;Plint keramik|dus;Step nosing|bh;Semen grouting/nat|kg;Perekat keramik (tile adhesive)|sak;Waterproofing kuas|kg;Waterproofing membran|rol',
+'Kusen, Pintu & Jendela':'Kusen aluminium|set;Kusen kayu|set;Kusen UPVC|set;Daun pintu utama|bh;Daun pintu panel|bh;Daun pintu kamar|bh;Pintu PVC kamar mandi|bh;Daun jendela|bh;Kaca polos|lbr;Kaca rayben|lbr;Kaca tempered|lbr;Engsel pintu/jendela|pcs;Handle|set;Kunci mortise|set;Kunci silinder|set;Grendel|pcs;Hak angin|pcs;Sealent|tube;Foam|kaleng',
+'Instalasi Listrik':'Kabel NYM 2x1.5|rol;Kabel NYM 2x2.5|rol;Kabel NYM 3x2.5|rol;Kabel NYY|m;Kabel NYA|rol;Pipa conduit PVC listrik|btg;Klem pipa|pak;Inbow dus|bh;Saklar tunggal|bh;Saklar ganda|bh;Saklar seri|bh;Stop kontak|bh;Fitting lampu|bh;Lampu LED downlight|bh;Bolam LED|bh;MCB|bh;Box MCB|bh;Grounding/arde|set;Isolasi listrik|rol',
+'Plumbing & Sanitasi':[...P.map(s=>'Pipa PVC AW '+s+'|btg'),...P.map(s=>'Pipa PVC D '+s+'|btg'),...['Elbow/knee','Tee','Socket','Reducer','Dop','Clean out'].map(s=>'Fitting PVC '+s+'|bh'),'Lem PVC|kaleng','Seal tape|rol','Kran tembok|bh','Kran taman|bh','Kran shower|bh','Shower set|set','Floor drain|bh','Closet duduk|bh','Closet jongkok|bh','Wastafel|bh','Bak cuci piring|bh','Tandon air/profil tank|bh','Pompa air|bh','Pelampung otomatis|bh'].join(';'),
+'Cat & Finishing':'Cat dasar/sealer tembok|pail;Cat dasar/sealer kayu-besi|kg;Cat tembok interior|pail;Cat tembok eksterior/weathercoat|pail;Cat minyak kayu/besi|kg;Meni kayu/besi|kg;Plamir|kg;Dempul|kg;Amplas|lbr;Thinner|liter;Kuas|bh;Roll cat|bh;Batu alam dekoratif|m2;Roster dekoratif|bh'};
+const $=s=>document.querySelector(s),K='logistikproyek.v1';
+let S={kav:[],nota:[],mat:[]},T='nota',Q='',D=null,EX=false,RST=false;
+try{const r=localStorage.getItem(K);if(r)S=JSON.parse(r)}catch(e){}
+if(!S.mat||!S.mat.length){S.mat=[];for(const c in CAT)CAT[c].split(';').forEach(x=>{const[n,u]=x.split('|');S.mat.push({c,n,u})})}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const rp=n=>'Rp'+Math.round(n||0).toLocaleString('id-ID');
+const fmt=n=>(+(+n).toFixed(2)).toLocaleString('id-ID');
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const kn=id=>(S.kav.find(k=>k.id===id)||{nama:'?'}).nama;
+const pend=n=>n.items.some(i=>!(i.harga>0));
+const sub=n=>n.items.reduce((a,i)=>a+(i.harga>0?i.harga*i.qty:0),0);
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)}
+function clip(t){try{navigator.clipboard.writeText(t).then(()=>toast('Tersalin ✓'),()=>fb(t))}catch(e){fb(t)}}
+function fb(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Tersalin ✓')}catch(e){toast('Gagal menyalin')}a.remove()}
+function go(t){T=t;render();scrollTo(0,0)}
+function render(){
+ $('#ml').innerHTML=S.mat.map(m=>`<option value="${esc(m.n)}">`).join('');
+ $('#tl').innerHTML=[...new Set(S.nota.map(n=>n.toko).filter(Boolean))].map(t=>`<option value="${esc(t)}">`).join('');
+ $('#app').innerHTML=({nota:vNota,harga:vHarga,kav:vKav,mat:vMat,data:vData})[T]();
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===T));
+ $('#ttl').textContent=({nota:'Tandesan Nota',harga:'Rekap Harga Toko',kav:'Rekap per Kavling',mat:'Database Material',data:'Data & Backup'})[T];
+}
+/* ---------- NOTA ---------- */
+function vNota(){
+ const l=[...S.nota].sort((a,b)=>b.tgl.localeCompare(a.tgl));
+ return `<button class="btn p w" onclick="openForm()">+ Catat Tandesan Baru</button>`+(l.length?l.map(n=>{const p=pend(n);return `<div class="card tap" onclick="openForm('${n.id}')"><div class="r"><b>${esc(n.no||'(tanpa nomor)')}</b><span class="bd ${p?'w':'o'}">${p?'Menunggu Harga Toko':'Lunas / Terekap'}</span></div><div class="m">${n.tgl} · ${esc(n.toko)}</div><div class="m">${n.items.map(i=>esc(i.mat)+' '+fmt(i.qty)+' '+esc(i.unit)).join(', ')}</div><div class="r"><span class="m">${n.items.length} item</span><span class="tot">${rp(sub(n))}</span></div></div>`}).join(''):'<p class="em">Belum ada tandesan. Catat nota pertama dari toko, harga boleh kosong dulu.</p>');
+}
+const newItem=()=>({id:uid(),mat:'',unit:'',qty:'',harga:'',alloc:[]});
+function openForm(id){
+ const n=id&&S.nota.find(n=>n.id===id);EX=!!n;
+ D=n?JSON.parse(JSON.stringify(n)):{id:uid(),tgl:today(),no:'',toko:'',items:[newItem()]};
+ showForm();
+}
+function closeForm(){$('#sheet').classList.remove('on');$('#sheet').innerHTML='';document.body.style.overflow=''}
+function kopt(sel){return '<option value="">Pilih kavling</option>'+S.kav.map(k=>`<option value="${k.id}" ${k.id===sel?'selected':''}>${esc(k.nama)}</option>`).join('')}
+function itemHTML(it,x){return `<div class="card"><div class="r"><b>Item ${x+1}</b>${D.items.length>1?`<button class="x" onclick="D.items.splice(${x},1);showForm()">✕</button>`:''}</div>
+<label>Material<input list="ml" value="${esc(it.mat)}" oninput="pick(${x},this)"></label>
+<div class="g"><label>Jumlah<input type="number" inputmode="decimal" value="${it.qty}" oninput="D.items[${x}].qty=this.value;ind(${x})"></label><label>Satuan<input id="u${x}" value="${esc(it.unit)}" oninput="D.items[${x}].unit=this.value"></label></div>
+<label>Harga satuan (opsional)<input type="number" inputmode="decimal" placeholder="Kosongkan bila belum ada" value="${it.harga}" oninput="D.items[${x}].harga=this.value"></label>
+<div class="al"><div class="r"><b>Alokasi kavling</b><span id="ind${x}" class="m"></span></div>
+${it.alloc.map((a,y)=>`<div class="g"><select onchange="D.items[${x}].alloc[${y}].kav=this.value">${kopt(a.kav)}</select><input type="number" inputmode="decimal" placeholder="Jumlah" value="${a.qty}" oninput="D.items[${x}].alloc[${y}].qty=this.value;ind(${x})"><button class="x" onclick="D.items[${x}].alloc.splice(${y},1);showForm()">✕</button></div>`).join('')}
+<button class="btn s" onclick="D.items[${x}].alloc.push({kav:'',qty:''});showForm()">+ Alokasi kavling</button>
+<div class="g"><input id="nk${x}" placeholder="Kavling baru, mis. A-03"><button class="btn s" style="flex:0 0 auto" onclick="newKav(${x})">Buat &amp; alokasikan</button></div></div></div>`}
+function showForm(){
+ const s=$('#sheet'),st=(s.querySelector('.sh')||{}).scrollTop||0;
+ s.classList.add('on');document.body.style.overflow='hidden';
+ s.innerHTML=`<div class="sh"><div class="r"><h2>${EX?'Edit':'Catat'} Tandesan</h2><button class="x" onclick="closeForm()">✕</button></div>
+<label>Tanggal kedatangan<input type="date" value="${D.tgl}" oninput="D.tgl=this.value"></label>
+<label>No. tandesan / surat jalan / nota<input value="${esc(D.no)}" oninput="D.no=this.value"></label>
+<label>Nama toko bangunan<input list="tl" value="${esc(D.toko)}" oninput="D.toko=this.value"></label>
+${D.items.map(itemHTML).join('')}
+<button class="btn w" onclick="D.items.push(newItem());showForm()">+ Tambah item</button>
+<div class="g"><button class="btn p" onclick="saveNota()">Simpan nota</button>${EX?'<button class="btn d" onclick="delNota()">Hapus nota</button>':''}</div></div>`;
+ s.scrollTop=0;const sh=s.querySelector('.sh');
+ D.items.forEach((_,x)=>ind(x));s.scrollTop=st;
+}
+function asum(it){return it.alloc.reduce((a,b)=>a+(parseFloat(b.qty)||0),0)}
+function ind(x){const it=D.items[x],q=parseFloat(it.qty)||0,s=asum(it),e=$('#ind'+x);if(!e)return;const ok=q>0&&Math.abs(q-s)<1e-6;e.textContent=`${fmt(s)} / ${fmt(q)} ${it.unit||''}`+(ok?' ✓':'');e.style.color=ok?'var(--ok)':'var(--wn)'}
+function pick(x,el){D.items[x].mat=el.value;const m=S.mat.find(m=>m.n.toLowerCase()===el.value.toLowerCase());if(m){D.items[x].unit=m.u;$('#u'+x).value=m.u}}
+function newKav(x){
+ const nm=$('#nk'+x).value.trim().toUpperCase();if(!nm)return toast('Isi nama kavling dulu');
+ let k=S.kav.find(k=>k.nama===nm);if(!k){k={id:uid(),nama:nm};S.kav.push(k);save()}
+ const it=D.items[x],sisa=(parseFloat(it.qty)||0)-asum(it);
+ it.alloc.push({kav:k.id,qty:sisa>0?sisa:''});showForm();
+}
+function saveNota(){
+ const items=[];
+ for(let x=0;x<D.items.length;x++){
+  const it=D.items[x],q=parseFloat(it.qty)||0;
+  if(!it.mat.trim()||q<=0)return toast(`Item ${x+1}: isi material dan jumlah`);
+  if(!it.alloc.length||it.alloc.some(a=>!a.kav))return toast(`Item ${x+1}: pilih kavling untuk setiap alokasi`);
+  if(Math.abs(asum(it)-q)>1e-6)return toast(`Item ${x+1}: total alokasi ${fmt(asum(it))} harus sama dengan ${fmt(q)}`);
+  items.push({id:it.id,mat:it.mat.trim(),unit:it.unit.trim(),qty:q,harga:parseFloat(it.harga)||0,alloc:it.alloc.map(a=>({kav:a.kav,qty:parseFloat(a.qty)}))});
+ }
+ const n={id:D.id,tgl:D.tgl||today(),no:D.no.trim(),toko:D.toko.trim(),items};
+ const i=S.nota.findIndex(z=>z.id===n.id);i>=0?S.nota[i]=n:S.nota.push(n);
+ save();closeForm();render();toast('Nota tersimpan');
+}
+function delNota(){if(!RST){RST=true;toast('Tekan Hapus sekali lagi untuk konfirmasi');setTimeout(()=>RST=false,3000);return}RST=false;S.nota=S.nota.filter(n=>n.id!==D.id);save();closeForm();render()}
+/* ---------- HARGA ---------- */
+function vHarga(){
+ const l=S.nota.filter(pend);
+ if(!l.length)return '<p class="em">Semua nota sudah berharga. Tidak ada yang menunggu harga toko.</p>';
+ return l.map(n=>`<div class="card"><div class="r"><b>${esc(n.no||'(tanpa nomor)')}</b><span class="bd w">Menunggu Harga Toko</span></div><div class="m">${n.tgl} · ${esc(n.toko)}</div>
+${n.items.filter(i=>!(i.harga>0)).map(i=>`<label>${esc(i.mat)} · ${fmt(i.qty)} ${esc(i.unit)} → ${i.alloc.map(a=>esc(kn(a.kav))+' '+fmt(a.qty)).join(', ')}<input type="number" inputmode="decimal" placeholder="Harga satuan" onchange="setH('${n.id}','${i.id}',this.value)"></label>`).join('')}
+<div class="al"><label>Atau total tagihan nota ini<input id="tot${n.id}" type="number" inputmode="decimal" placeholder="Total dari toko"></label>
+<div class="g"><button class="btn s" onclick="dist('${n.id}','qty')">Bagi per jumlah</button><button class="btn s" onclick="dist('${n.id}','item')">Bagi rata per item</button></div></div></div>`).join('');
+}
+function setH(nid,iid,v){const i=S.nota.find(n=>n.id===nid).items.find(i=>i.id===iid);i.harga=parseFloat(v)||0;save();render();toast('Harga disimpan')}
+function dist(nid,mode){
+ const n=S.nota.find(n=>n.id===nid),tot=parseFloat($('#tot'+nid).value)||0,rest=tot-sub(n),p=n.items.filter(i=>!(i.harga>0));
+ if(tot<=0)return toast('Isi total tagihan dulu');if(rest<=0)return toast('Total lebih kecil dari item yang sudah berharga');
+ const sq=p.reduce((a,i)=>a+i.qty,0);
+ p.forEach(i=>i.harga=mode==='qty'?rest/sq:rest/p.length/i.qty);
+ save();render();toast('Harga terbagi & tersimpan');
+}
+/* ---------- KAVLING ---------- */
+function agg(kid){const m={};S.nota.forEach(n=>n.items.forEach(i=>i.alloc.forEach(a=>{if(a.kav!==kid)return;const k=i.mat+'|'+i.unit,r=m[k]||(m[k]={mat:i.mat,unit:i.unit,q:0,c:0,tq:0});r.q+=a.qty;if(i.harga>0)r.c+=a.qty*i.harga;else r.tq+=a.qty})));return Object.values(m)}
+function tot(kid){const l=agg(kid);return{l,c:l.reduce((a,r)=>a+r.c,0),p:l.filter(r=>r.tq>0).length}}
+function vKav(){
+ return `<div class="g"><input id="nkv" placeholder="Tambah kavling, mis. A-01"><button class="btn p" style="flex:0 0 auto" onclick="addKav()">Tambah</button></div>`+(S.kav.length?`<button class="btn w" onclick="waAll()">📋 Salin Laporan WA (semua kavling)</button>`:'')+
+ (S.kav.length?S.kav.map(k=>{const t=tot(k.id);return `<div class="card"><div class="r"><b>${esc(k.nama)}</b><span class="tot">${rp(t.c)}</span></div><div class="m">${t.p?`⏳ ${t.p} material menunggu harga toko`:'Semua material sudah berharga'}</div>
+${t.l.length?t.l.map(r=>`<div class="row"><span>${esc(r.mat)}</span><span>${fmt(r.q)} ${esc(r.unit)}${r.tq?` <span class="bd w">${fmt(r.tq)} tanpa harga</span>`:''} · ${rp(r.c)}</span></div>`).join(''):'<div class="m">Belum ada material masuk.</div>'}
+<button class="btn w" onclick="wa('${k.id}')">📋 Salin Laporan WA</button></div>`}).join(''):'<p class="em">Belum ada kavling. Tambahkan di atas atau saat mengalokasikan item nota.</p>');
+}
+function addKav(){const nm=$('#nkv').value.trim().toUpperCase();if(!nm)return toast('Isi nama kavling');if(S.kav.some(k=>k.nama===nm))return toast('Kavling sudah ada');S.kav.push({id:uid(),nama:nm});save();render()}
+function waBlock(k){
+ const t=tot(k.id);
+ let s=`🏘️ *${k.nama}*\n`+(t.l.length?t.l.map(r=>`• ${r.mat}: ${fmt(r.q)} ${r.unit}`+(r.c>0?` — ${rp(r.c)}`:'')+(r.tq?` ⏳ ${fmt(r.tq)} ${r.unit} belum ada harga`:'')).join('\n'):'• (belum ada material)')+`\n💰 Biaya terhitung: *${rp(t.c)}*\n`+(t.p?`⏳ Menunggu harga toko: ${t.p} material\n`:'✅ Harga lengkap\n');
+ return s;
+}
+const waHead=()=>`🏗️ *LAPORAN MATERIAL PROYEK*\n📅 ${new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}\n\n`;
+function wa(id){clip(waHead()+waBlock(S.kav.find(k=>k.id===id)))}
+function waAll(){const g=S.kav.reduce((a,k)=>a+tot(k.id).c,0);clip(waHead()+S.kav.map(waBlock).join('\n')+`\n📊 *Total keseluruhan: ${rp(g)}*`)}
+/* ---------- MATERIAL ---------- */
+function matList(){
+ const q=Q.toLowerCase(),cs=[...new Set(S.mat.map(m=>m.c))];let h='';
+ cs.forEach(c=>{const l=S.mat.map((m,i)=>({m,i})).filter(o=>o.m.c===c&&o.m.n.toLowerCase().includes(q));if(!l.length)return;
+  h+=`<h3>${esc(c)}</h3>`+l.map(o=>`<div class="g"><span style="flex:3">${esc(o.m.n)}</span><input style="flex:1" value="${esc(o.m.u)}" onchange="S.mat[${o.i}].u=this.value;save()"></div>`).join('')});
+ return h||'<p class="em">Material tidak ditemukan.</p>';
+}
+function vMat(){
+ return `<input placeholder="Cari material…" value="${esc(Q)}" oninput="Q=this.value;$('#mlist').innerHTML=matList()">
+<div class="card"><b>Tambah material baru</b><label>Nama<input id="mn"></label><div class="g"><label>Satuan<input id="mu"></label><label>Kategori<select id="mc">${Object.keys(CAT).map(c=>`<option>${esc(c)}</option>`).join('')}</select></label></div><button class="btn p w" onclick="addMat()">Tambah ke database</button></div>
+<div id="mlist">${matList()}</div>`;
+}
+function addMat(){const n=$('#mn').value.trim(),u=$('#mu').value.trim();if(!n||!u)return toast('Isi nama dan satuan');S.mat.push({c:$('#mc').value,n,u});save();render();toast('Material ditambahkan')}
+/* ---------- DATA ---------- */
+function vData(){
+ return `<div class="card"><b>Backup</b><p class="m">Data tersimpan otomatis di perangkat ini. Salin JSON dan simpan di tempat aman (mis. catatan atau WhatsApp ke diri sendiri).</p><button class="btn p w" onclick="expJ()">Salin backup JSON</button>
+<label>Impor: pilih file atau tempel JSON<input type="file" accept=".json,application/json" onchange="fileJ(this)"></label><textarea id="jd" rows="5" placeholder="Tempel JSON di sini"></textarea><button class="btn w" onclick="impJ()">Impor data</button></div>
+<div class="card"><b>Hapus semua data</b><button class="btn d w" id="rs" onclick="resetAll()">Hapus semua data</button></div>
+<p class="m">Ringkasan: ${S.nota.length} nota · ${S.kav.length} kavling · ${S.mat.length} material</p>
+<p class="m">Untuk memasang ke layar utama: iPhone — Safari › Bagikan › Tambah ke Layar Utama. Android — menu Chrome › Instal aplikasi.</p>`;
+}
+function expJ(){const j=JSON.stringify(S);$('#jd').value=j;clip(j)}
+function fileJ(el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#jd').value=r.result;impJ()};r.readAsText(f)}
+function impJ(){try{const o=JSON.parse($('#jd').value);if(!Array.isArray(o.nota)||!Array.isArray(o.kav))throw 0;S={kav:o.kav,nota:o.nota,mat:Array.isArray(o.mat)?o.mat:[]};if(!S.mat.length)location.reload();save();render();toast('Data diimpor')}catch(e){toast('JSON tidak valid')}}
+function resetAll(){if(!RST){RST=true;$('#rs').textContent='Tekan lagi untuk konfirmasi';setTimeout(()=>{RST=false;if($('#rs'))$('#rs').textContent='Hapus semua data'},3000);return}RST=false;S={kav:[],nota:[],mat:[]};for(const c in CAT)CAT[c].split(';').forEach(x=>{const[n,u]=x.split('|');S.mat.push({c,n,u})});save();render();toast('Data dihapus')}
+/* ---------- PWA ---------- */
+try{const c=document.createElement('canvas');c.width=c.height=192;const x=c.getContext('2d');x.fillStyle='#14532d';x.fillRect(0,0,192,192);x.font='110px serif';x.textAlign='center';x.textBaseline='middle';x.fillText('🏗️',96,106);const ic=c.toDataURL('image/png');
+const a=document.createElement('link');a.rel='apple-touch-icon';a.href=ic;document.head.appendChild(a);
+const m=document.createElement('link');m.rel='manifest';m.href=URL.createObjectURL(new Blob([JSON.stringify({name:'LogistikProyek',short_name:'Logistik',display:'standalone',start_url:'.',background_color:'#14532d',theme_color:'#14532d',icons:[{src:ic,sizes:'192x192',type:'image/png'}]})],{type:'application/manifest+json'}));document.head.appendChild(m)}catch(e){}
+try{if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+render();
+</script></body></html>
